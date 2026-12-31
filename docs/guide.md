@@ -11,6 +11,11 @@ stashed and no branch is juggled. Start several agents on the same task, compare
 the best result. New workspaces are created under `~/azet-desktop/workspaces` unless you choose another
 folder in Settings.
 
+<a id="secrets-and-environment"></a>
+**Secrets.** A project's settings have a Secrets list: variables such as `DATABASE_URL` that its terminals and
+agents get. The value is kept on the computer or server that uses it, or read from 1Password or AWS Secrets
+Manager, each time a terminal or agent starts there.
+
 <a id="quick-open"></a>
 **Keyboard.** Jump between workspaces, open files by name and remap every shortcut in Settings → Shortcuts.
 
@@ -39,7 +44,6 @@ A GPU-rendered terminal with splits, scrollback that survives a restart and sear
 
 <a id="windows-administrator-mode"></a>
 **Windows administrator mode.** On Windows, terminals can be restarted elevated from Settings → Terminal.
-AZET Desktop has not been released for Windows yet.
 
 ## Editor and files
 
@@ -70,6 +74,25 @@ and a cropped screenshot to the agent.
 
 <a id="ssh"></a>
 Agents can run on another machine over SSH with the same editing, git and terminal workflow.
+
+<a id="install-only-the-server-on-linux"></a>
+**Update a Linux server by hand.** When a server is too old to be updated from your desktop, do it once on the
+server: install the newest `.deb`, `.rpm` or `azet-linux.AppImage` from the
+[releases](https://github.com/azet-llc/azet-desktop/releases/latest) and restart `azet-desktop serve`, or the
+service that runs it. From then on your desktop updates it.
+
+## This computer
+
+<a id="keep-awake"></a>
+**Keep it awake.** Settings → Agents → "Keep computer awake" stops this computer from sleeping, always or only
+while agents work. With "Also with the lid closed" a Windows laptop keeps running when you close it, plugged in
+or on battery, and one press of the power button turns it off with your windows kept; a Mac does so on its
+charger. Press the button before the laptop goes in a bag. Turned off, or with AZET closed or uninstalled, the
+lid and the button do what they did before.
+
+<a id="uninstall-windows"></a>
+**Uninstall on Windows.** Windows Settings → Apps lists AZET Desktop, and AZET Browser, which it installs. Your
+settings, conversations and browser data stay on the computer.
 
 ## Command line
 
@@ -107,10 +130,15 @@ to it, for you to drag in.
 ## Privacy
 
 <a id="telemetry"></a>
-Usage statistics are sent only by builds that carry a statistics key. The builds published so far carry
-none, so they send no usage statistics, whatever the switch under Settings → Privacy says. The app checks
-`github.com/azet-llc/azet-desktop` for updates. Agents you start talk to their own providers under their
-own terms.
+**Usage and errors.** While "Share anonymous usage data" is on under Settings → Privacy, as it is on a new
+install, the app sends which features are used and the errors it runs into to AZET's own server,
+`diag.azet.io`. An error report holds the message and its technical trace, the app's version, the kind of
+computer and a random install number; the name of your home folder is taken out. Turn the switch off, or set
+`DO_NOT_TRACK=1`, and neither is sent.
+
+**Other connections.** The app looks for updates at `github.com/azet-llc/azet-desktop` and `updates.azet.io`.
+Signing in, AZET Pass, reaching this computer from your phone and pages you share go through AZET's servers
+(`*.azet.io`) when you use them. Agents you start talk to their own providers under their own terms.
 
 ## Licences
 
