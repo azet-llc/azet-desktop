@@ -37,6 +37,12 @@ kept in `~/.azet-desktop/azet-hooks`.
 saved Codex accounts without signing in again. To get the numbers it reads the sign-in that Claude Code
 and Codex keep on this computer and asks Anthropic and OpenAI with it.
 
+<a id="mini-bar"></a>
+**Mini bar.** Click AZET in the menu bar to see, without opening the app, how this computer is, what was used
+today and in seven days, which conversations are at work or wait for you, and what is left of each account,
+when it resets and how long it lasts at this pace. The menu is on a right click. On Windows and Linux, Open
+Mini Bar is in the tray menu.
+
 ## Terminal
 
 <a id="terminal"></a>
